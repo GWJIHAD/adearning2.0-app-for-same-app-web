@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>cscodex1 — CS EARNING HUB</title>
+<meta name="description" content="cscodex1 — CS EARNING HUB ওয়েবসাইট। একই একাউন্ট দিয়ে অফার, লিংক আনলক, ভিডিও অ্যাড ও রিডিম কোড।">
+<style>
+:root{
+  --bg:#f6f8fc; --white:#fff; --navy:#14295c; --navy-dark:#0e1e45; --navy-soft:#eaf0fb; --navy-soft-2:#f3f6fc;
+  --ink:#16233f; --ink-2:#4b5a75; --ink-3:#8792a6; --line:#e6ebf3; --line-soft:#f0f3f9; --success:#1f6b52;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55}
+button,input,textarea{font-family:inherit}
+a{color:var(--navy);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 90px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.topbar{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.tag{font-size:11px;color:var(--ink-3);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.balance{background:var(--navy-soft);color:var(--navy);font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.card{background:var(--white);border:1px solid var(--line-soft);border-radius:18px;box-shadow:0 1px 2px rgba(22,35,63,.05);padding:16px;margin-top:12px}
+.card.soft{background:var(--navy-soft);border-color:var(--navy-soft)}
+h1{font-size:22px;margin:10px 0 4px;color:var(--ink)}
+h2{font-size:16px;margin:18px 0 4px;color:var(--ink)}
+h3{font-size:15px;margin:0;color:var(--ink)}
+.sub{color:var(--ink-2);font-size:13px;margin:0;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--navy);color:#fff;min-height:44px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.block{width:100%}
+.btn.outline{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.soft{background:var(--navy-soft);color:var(--navy)}
+.btn.sm{padding:7px 12px;min-height:36px;font-size:12px;border-radius:10px}
+.input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;border-color:var(--line);background:#fff;color:var(--ink);outline:none}
+.input:focus{border-color:var(--navy)}
+.pill{display:inline-block;background:var(--navy-soft);color:var(--navy);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.safe{color:var(--success);font-weight:700;font-size:12px;background:var(--navy-soft);padding:8px 10px;border-radius:10px;margin-top:8px;display:block}
+.bad{color:var(--navy);font-weight:700;font-size:12px;background:var(--navy-soft);padding:8px 10px;border-radius:10px;margin-top:8px;display:block}
+.msg{font-size:13px;color:var(--navy);margin-top:8px;line-height:1.5}
+.msg.err{color:#8a4a08}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.hidden{display:none!important}
+.msg-box{border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px;margin-top:14px;color:var(--navy);font-size:13px;line-height:1.6}
+.offer .title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.offer .desc{color:var(--ink-2);font-size:13px;margin-top:6px;line-height:1.5}
+.guide{margin-top:10px;background:var(--navy-soft-2);border-radius:12px;padding:11px;font-weight:700;color:var(--navy);font-size:13px;cursor:pointer;width:100%;text-align:left;border:0}
+.steps{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.step{background:var(--navy-soft-2);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--ink-2)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px 8px;z-index:20}
+.nav button{flex:1;background:none;border:0;padding:8px 2px;color:var(--ink-3);font-size:11px;font-weight:700;border-radius:12px;cursor:pointer}
+.nav button.on{color:var(--navy);background:var(--navy-soft)}
+.nav button .ic{display:block;font-size:16px;margin-bottom:2px}
+.grid-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.code-card{background:#fff;border:1px solid var(--line-soft);border-radius:16px;padding:14px;margin-top:10px}
+.code-card .code{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:.4px}
+.code-card .meta{font-size:13px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.download{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px;margin-top:14px;display:flex;gap:12px;align-items:center}
+.download .badge{background:var(--navy);color:#fff;border-radius:12px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:0 0 auto}
+.login{max-width:420px;margin:70px auto 0;padding:0 16px}
+.login .logo{font-size:44px;font-weight:800;color:var(--navy);text-align:center;margin:0}
+.login .t{text-align:center;color:var(--ink-2);margin:2px 0 22px}
+.overlay{position:fixed;inset:0;background:rgba(14,30,69,.45);z-index:40;display:flex;align-items:flex-start;justify-content:center;padding:18px 12px;overflow:auto}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:16px;margin:24px 0}
+.modal .head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-size:38px;font-weight:800;color:var(--navy);line-height:1.1}
+.modal iframe{width:100%;height:380px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}
+@media (min-width:640px){.modal iframe{height:460px}}
+.footer-note{font-size:12px;color:var(--ink-3);margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="loginView">
+  <div class="login">
+    <p class="logo">cscodex1</p>
+    <p class="t">CS EARNING HUB — ওয়েবসাইট</p>
+    <div class="card">
+      <h1 style="margin-top:0">স্বাগতম!</h1>
+      <p class="sub">অফার, লিংক আনলক, ভিডিও অ্যাড ও রিডিম কোড। অ্যাপের একই Google একাউন্ট দিয়ে সাইন ইন করুন। আগে CS EARNING HUB অ্যাপে একবার সাইন ইন করা থাকতে হবে।</p>
+      <button id="btnGoogle" class="btn block" style="margin-top:14px">Google দিয়ে সাইন ইন করুন</button>
+      <p id="loginMsg" class="msg err hidden"></p>
+      <p class="footer-note">পয়েন্ট শুধু সার্ভার যোগ করে। ১০০ পয়েন্ট = ১ টাকা। সর্বনিম্ন ক্যাশ আউট ৫০ টাকা (৫০০০ পয়েন্ট), ম্যানুয়াল bKash।</p>
+    </div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="topbar">
+      <div class="brand">cscodex1</div>
+      <div class="tag" id="headEmail"></div>
+      <div class="balance" id="headBalance">০ পয়েন্ট</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- EARN -->
+    <section id="tabEarn">
+      <h1>আয় করুন</h1>
+      <p class="sub">তিনটি সেকশন একসাথে: লিংক আনলক (Link Locker), ভিডিও অ্যাড, তারপর সার্ভার অফার।</p>
+
+      <div id="pendingCard" class="card soft hidden">
+        <h3 id="pendingTitle">অফার যাচাই হচ্ছে...</h3>
+        <p class="sub" id="pendingNote" style="margin-top:4px"></p>
+      </div>
+
+      <!-- 1. Link locker -->
+      <h2>লিংক আনলক (Link Locker)</h2>
+      <div class="card">
+        <p class="sub">নিরাপদ https লিংক পেস্ট করুন। অফার শেষ করে অথবা ১৫ সেকেন্ডের ভিডিও দেখে লিংক আনলক করুন। আনলক হলে সার্ভার একটি রিডিম কোড তৈরি করবে।</p>
+        <input id="lockerLink" class="input" style="margin-top:10px" placeholder="https://..." autocomplete="off" inputmode="url">
+        <span id="lockerSafe" class="safe hidden"></span>
+        <div class="row" style="margin-top:10px">
+          <button id="btnLocker" class="btn grow" disabled>লিংক আনলক করুন</button>
+        </div>
+        <p id="lockerMsg" class="msg hidden"></p>
+      </div>
+
+      <!-- 2. Video ads -->
+      <h2>ভিডিও অ্যাড</h2>
+      <div class="card">
+        <div class="row">
+          <p class="sub grow" id="videoNote">১৫ সেকেন্ডের ভিডিও। শেষ পর্যন্ত দেখলে সার্ভার পয়েন্ট যোগ করবে।</p>
+          <span class="pill" id="videoPoints">+১০ পয়েন্ট</span>
+        </div>
+        <button id="btnVideo" class="btn block" style="margin-top:12px">ভিডিও দেখুন</button>
+        <p id="videoMsg" class="msg hidden"></p>
+      </div>
+
+      <!-- 3. Server offers -->
+      <div class="grid-head">
+        <h2 style="margin:0">সার্ভার অফার</h2>
+        <button id="btnRefreshOffers" class="btn outline sm">নতুন অফার</button>
+      </div>
+      <p id="earnNotice" class="msg hidden"></p>
+      <div id="offers"></div>
+      <p id="earnEmpty" class="msg hidden"></p>
+    </section>
+
+    <!-- SMOLL EARNING -->
+    <section id="tabSmoll" class="hidden">
+      <h1>Smoll Earning</h1>
+      <p class="sub">অফার সম্পন্ন হলে বা লিংক আনলক হলে সার্ভার নিজে একটি রিডিম কোড তৈরি করে। কোডটি আপনার ফোনের ডিভাইস আইডিতে বাঁধা, একবারই ব্যবহার হয় এবং অন্য ডিভাইসে চলে না।</p>
+
+      <h2>রিডিম কোড ব্যবহার করুন</h2>
+      <div class="card">
+        <input id="redeemInput" class="input" placeholder="K24-XXXX-XXXX" maxlength="16" autocomplete="off" style="text-transform:uppercase">
+        <button id="btnRedeem" class="btn block" style="margin-top:10px">কোড ব্যবহার করুন</button>
+        <p id="redeemMsg" class="msg hidden"></p>
+      </div>
+
+      <h2>আমার রিডিম কোড</h2>
+      <p id="codesEmpty" class="msg hidden"></p>
+      <div id="codes"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="tabProfile" class="hidden">
+      <h1>প্রোফাইল</h1>
+      <div class="card">
+        <p class="sub" style="margin:0">নাম</p>
+        <h3 id="profName" style="margin-top:2px">—</h3>
+        <p class="sub" style="margin:10px 0 0">Google ইমেইল</p>
+        <h3 id="profEmail" style="margin-top:2px">—</h3>
+        <p class="sub" style="margin:10px 0 0">ডিভাইস আইডি (১২ অক্ষর)</p>
+        <h3 id="profDevice" style="margin-top:2px">—</h3>
+        <p class="sub" style="margin:10px 0 0">ব্যালেন্স</p>
+        <h3 id="profPoints" style="margin-top:2px">—</h3>
+        <button id="btnLogout" class="btn outline sm" style="margin-top:12px">লগ আউট</button>
+      </div>
+
+      <!-- Web-only: one "Download the app" spot. The app does not show this. -->
+      <div class="download" id="downloadSpot">
+        <div class="badge">APK</div>
+        <div class="grow">
+          <h3>Download the app</h3>
+          <p class="sub" style="margin-top:2px">CS EARNING HUB অ্যাপ (সর্বশেষ সংস্করণ) ডাউনলোড করুন।</p>
+          <a id="apkLink" class="btn sm" style="margin-top:8px;display:inline-flex" href="#" target="_blank" rel="noopener">APK ডাউনলোড</a>
+        </div>
+      </div>
+      <p class="footer-note">একটি ফোনে শুধু একটি Gmail দিয়ে আইডি খোলা যাবে। ১০০ পয়েন্ট = ১ টাকা। সর্বনিম্ন ক্যাশ আউট ৫০ টাকা, ম্যানুয়াল bKash।</p>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button data-tab="earn" class="on"><span class="ic">◎</span>আয় করুন</button>
+    <button data-tab="smoll"><span class="ic">▤</span>Smoll Earning</button>
+    <button data-tab="profile"><span class="ic">◉</span>প্রোফাইল</button>
+  </nav>
+</div>
+
+<!-- Modal container -->
+<div id="modalRoot"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const API = "https://cloud-console-server-production.up.railway.app";
+const APK_URL = "https://gofile.io/d/WMS1Fn1b"; // updated after release upload
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB-kpf-8bwiGjHDY8bPs_Dl6MRKqJqxCBA",
+  authDomain: "k24-consol.firebaseapp.com",
+  databaseURL: "https://k24-consol-default-rtdb.firebaseio.com",
+  projectId: "k24-consol",
+  storageBucket: "k24-consol.firebasestorage.app",
+  messagingSenderId: "417249442161",
+  appId: "1:417249442161:web:a0108461ed12aeced91ed0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+const $ = (id) => document.getElementById(id);
+const hidden = (el, hide) => el.classList.toggle("hidden", hide);
+const bn = (v) => String(v ?? "").replace(/[0-9]/g, (d) => "০১২৩৪৫৬৭৮৯"[+d]);
+const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+
+const state = {
+  user: null, info: null, session: null, offers: [],
+  pending: false, pendingBase: 0, pendingStarted: 0, pendingTimer: null, pendingTimedOut: false,
+  hbTimer: null, codes: [], locker: null, lockerPoll: null, video: null,
+  busy: { locker: false, video: false, redeem: false, offers: false },
+  closedModal: null
+};
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({ "Content-Type": "application/json", "X-Client": "web" }, opts.headers || {});
+  if (auth.currentUser) {
+    const token = await auth.currentUser.getIdToken();
+    headers.Authorization = "Bearer " + token;
+  }
+  const res = await fetch(API + path, {
+    method: opts.method || "GET",
+    headers,
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || data.message || ("HTTP " + res.status));
+    err.code = data.code || "";
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+/* -------------------------------- login ---------------------------------- */
+
+$("btnGoogle").addEventListener("click", async () => {
+  hidden($("loginMsg"), true);
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    $("loginMsg").textContent = "সাইন ইন করা যায়নি। আবার চেষ্টা করুন। (" + (e.code || "error") + ")";
+    hidden($("loginMsg"), false);
+  }
+});
+
+$("btnLogout").addEventListener("click", async () => {
+  stopTimers();
+  await signOut(auth).catch(() => {});
+});
+
+onAuthStateChanged(auth, async (user) => {
+  state.user = user;
+  if (!user) {
+    stopTimers();
+    state.info = null; state.session = null; state.offers = [];
+    hidden($("appView"), true);
+    hidden($("loginView"), false);
+    return;
+  }
+  hidden($("loginView"), true);
+  hidden($("appView"), false);
+  hidden($("loginMsg"), true);
+  $("headEmail").textContent = user.email || "";
+  $("apkLink").href = APK_URL;
+  await loadHeartbeat(true);
+  if (state.info) {
+    startHeartbeatTimer();
+    loadOffers(true);
+    loadCodes(true);
+  }
+  applyDeepLink();
+});
+
+function stopTimers() {
+  if (state.hbTimer) clearInterval(state.hbTimer);
+  state.hbTimer = null;
+  if (state.pendingTimer) clearInterval(state.pendingTimer);
+  state.pendingTimer = null;
+  state.pending = false;
+  closeModal();
+  if (state.lockerPoll) clearInterval(state.lockerPoll);
+  state.lockerPoll = null;
+}
+
+/* ------------------------------ heartbeat -------------------------------- */
+
+async function loadHeartbeat(payouts) {
+  try {
+    const data = await api("/api/session/heartbeat" + (payouts ? "?payouts=1" : ""), { method: "POST", body: {} });
+    const oldPoints = state.info ? Number(state.info.points) || 0 : 0;
+    state.info = data.user;
+    state.session = data.session;
+    renderAccount();
+    // Part 1: offer points come only from the server balance.
+    if (state.pending && Number(data.user.points) > state.pendingBase) {
+      const gained = Number(data.user.points) - state.pendingBase;
+      stopPending(false);
+      showInfoDialog("পয়েন্ট যোগ হয়েছে!", "পয়েন্ট যোগ হয়েছে! +" + bn(fmt(gained)) + " পয়েন্ট (৳" + bn((gained / 100).toFixed(2)) + ")\nনতুন ব্যালেন্স: " + bn(fmt(data.user.points)) + " পয়েন্ট (৳" + bn((data.user.points / 100).toFixed(2)) + ")");
+      loadOffers(true);
+    }
+    if (Array.isArray(data.codes) && data.codes.length) handleNewCodes(data.codes);
+    hidden($("loginMsg"), true);
+    return true;
+  } catch (e) {
+    if (e.code === "WEB_NEED_APP") {
+      showMsgBox(e.message);
+    } else if (e.status === 401) {
+      await signOut(auth).catch(() => {});
+    }
+    return false;
+  }
+}
+
+function showMsgBox(text) {
+  hidden($("appView"), true);
+  hidden($("loginView"), false);
+  $("loginMsg").textContent = text;
+  hidden($("loginMsg"), false);
+}
+
+function startHeartbeatTimer() {
+  if (state.hbTimer) clearInterval(state.hbTimer);
+  state.hbTimer = setInterval(() => {
+    if (document.visibilityState === "visible" && auth.currentUser) loadHeartbeat(false);
+  }, 15000);
+}
+
+function renderAccount() {
+  const p = Number(state.info && state.info.points) || 0;
+  $("headBalance").textContent = bn(fmt(p)) + " পয়েন্ট · ৳" + bn((p / 100).toFixed(2));
+  $("profName").textContent = (state.info && state.info.name) || (state.user && state.user.displayName) || "—";
+  $("profEmail").textContent = (state.info && state.info.email) || (state.user && state.user.email) || "—";
+  $("profDevice").textContent = (state.info && state.info.deviceCode) || "—";
+  $("profPoints").textContent = bn(fmt(p)) + " পয়েন্ট (৳" + bn((p / 100).toFixed(2)) + ")";
+  if (state.session && state.session.state === "limit") {
+    $("videoMsg").textContent = "আজকের আয়ের সময় শেষ হয়েছে। কাল আবার দেখুন।";
+    hidden($("videoMsg"), false);
+  }
+}
+
+/* --------------------------- pending points check ------------------------ */
+
+function startPending() {
+  state.pendingBase = Number(state.info && state.info.points) || 0;
+  state.pending = true;
+  state.pendingTimedOut = false;
+  state.pendingStarted = Date.now();
+  renderPending();
+  if (state.pendingTimer) clearInterval(state.pendingTimer);
+  state.pendingTimer = setInterval(() => {
+    if (!state.pending) return;
+    if (Date.now() - state.pendingStarted >= 10 * 60 * 1000) {
+      stopPending(true);
+      return;
+    }
+    if (Date.now() - (state.lastPendingPoll || 0) >= 25000 && document.visibilityState === "visible") {
+      state.lastPendingPoll = Date.now();
+      loadHeartbeat(false);
+    }
+  }, 1000);
+}
+
+function stopPending(timedOut) {
+  state.pending = false;
+  state.pendingTimedOut = !!timedOut;
+  if (state.pendingTimer) clearInterval(state.pendingTimer);
+  state.pendingTimer = null;
+  renderPending();
+  if (timedOut) showInfoDialog("অফার যাচাই হচ্ছে...", "এখনো পয়েন্ট যোগ হয়নি। অফার সম্পন্ন হলে কয়েক মিনিটে পয়েন্ট আসবে।");
+}
+
+function renderPending() {
+  const card = $("pendingCard");
+  if (state.pending) {
+    hidden(card, false);
+    $("pendingTitle").textContent = "অফার যাচাই হচ্ছে...";
+    $("pendingNote").textContent = "সার্ভার থেকে পয়েন্ট যোগ হয়েছে কিনা দেখা হচ্ছে। প্রতি ২৫ সেকেন্ডে ১০ মিনিট পর্যন্ত যাচাই চলবে।";
+  } else {
+    hidden(card, true);
+  }
+}
+
+window.addEventListener("focus", () => { if (state.pending && auth.currentUser) loadHeartbeat(false); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && state.pending && auth.currentUser) loadHeartbeat(false);
+});
+
+/* ------------------------------- offers --------------------------------- */
+
+async function loadOffers(silent) {
+  if (!state.info || state.busy.offers) return;
+  state.busy.offers = true;
+  const btn = $("btnRefreshOffers");
+  btn.disabled = true;
+  try {
+    const data = await api("/api/offers");
+    state.offers = data.offers || [];
+    if (data.session) state.session = data.session;
+    const notice = data.notice || "";
+    $("earnEmpty").textContent = notice || (state.offers.length ? "" : "এখন কোনো অফার নেই। একটু পরে আবার দেখুন।");
+    hidden($("earnEmpty"), !!state.offers.length);
+    renderOffers();
+  } catch (e) {
+    if (!silent) {
+      $("earnEmpty").textContent = e.message || "অফার আনতে সমস্যা হয়েছে।";
+      hidden($("earnEmpty"), false);
+    }
+  } finally {
+    state.busy.offers = false;
+    btn.disabled = false;
+  }
+}
+
+function renderOffers() {
+  const box = $("offers");
+  box.innerHTML = "";
+  for (const offer of state.offers) {
+    const card = document.createElement("div");
+    card.className = "card offer";
+    const steps = (offer.steps && offer.steps.length) ? offer.steps : ["অফার খুলুন", "পেজে যা চায় পুরোটা পূরণ করুন", "সাবমিট শেষ করে অ্যাপে ফিরুন", "কয়েক মিনিটে পয়েন্ট যোগ হবে"];
+    const est = offer.estPoints > 0 ? '<span class="pill">+' + bn(fmt(offer.estPoints)) + ' পয়েন্ট</span>' : "";
+    card.innerHTML = '<div class="title"><h3></h3>' + est + '</div>' +
+      (offer.description ? '<p class="desc"></p>' : "") +
+      '<button class="guide" type="button">কীভাবে শেষ করবেন ▾</button>' +
+      '<div class="steps hidden"></div>' +
+      '<button class="btn block open-offer" style="margin-top:12px">দেখুন</button>';
+    card.querySelector("h3").textContent = offer.title || "অফার";
+    const desc = card.querySelector(".desc");
+    if (desc) desc.textContent = offer.description;
+    const stepsBox = card.querySelector(".steps");
+    steps.forEach((s, i) => {
+      const row = document.createElement("div");
+      row.className = "step";
+      row.textContent = (i + 1) + ". " + s;
+      stepsBox.appendChild(row);
+    });
+    const guide = card.querySelector(".guide");
+    guide.addEventListener("click", () => {
+      const open = stepsBox.classList.toggle("hidden") === false;
+      guide.textContent = open ? "কীভাবে শেষ করবেন ▴" : "কীভাবে শেষ করবেন ▾";
+    });
+    card.querySelector(".open-offer").addEventListener("click", () => {
+      if (!String(offer.url).startsWith("https://")) return;
+      startPending();
+      window.open(offer.url, "_blank", "noopener");
+    });
+    box.appendChild(card);
+  }
+}
+
+$("btnRefreshOffers").addEventListener("click", () => loadOffers(false));
+
+/* --------------------------- rewarded video ------------------------------ */
+
+function openRewarded(start) {
+  closeModal();
+  const duration = Math.max(5, Number(start.durationSec) || 15);
+  const points = Number(start.points) || 0;
+  const startedAt = Date.now();
+  const root = $("modalRoot");
+  root.innerHTML = '<div class="overlay"><div class="modal">' +
+    '<div class="head"><h3>ভিডিও অ্যাড</h3><button class="btn outline sm" id="mClose">বন্ধ করুন</button></div>' +
+    '<div class="row" style="margin-top:10px"><div class="timer" id="mTimer">' + bn(duration) + '</div>' +
+    '<div class="grow" style="margin-left:12px"><div style="font-weight:700;font-size:13px">' + bn(duration) + ' সেকেন্ডের ভিডিও</div>' +
+    '<span class="pill" style="margin-top:4px">+' + bn(fmt(points)) + ' পয়েন্ট</span></div></div>' +
+    '<span class="safe">নিরাপদ https ✓ · ভিডিও শেষ হলে সার্ভার যাচাই করে পয়েন্ট যোগ করে। টাইমার নিজে পয়েন্ট দেয় না।</span>' +
+    '<p class="msg" id="mMsg">ভিডিও চলছে — শেষ পর্যন্ত অপেক্ষা করুন।</p>' +
+    '<iframe id="mFrame" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>' +
+    '</div></div>';
+  const frame = $("mFrame");
+  frame.src = start.pageUrl;
+  let finished = false;
+  let pollTimer = null;
+  state.video = { sessionId: start.sessionId, finish: () => { finished = true; if (pollTimer) clearInterval(pollTimer); } };
+  $("mClose").addEventListener("click", () => { if (!finished) closeModal(); else closeModal(); });
+
+  const tick = setInterval(() => {
+    if (finished) { clearInterval(tick); return; }
+    if (!document.body.contains($("mTimer"))) { clearInterval(tick); if (pollTimer) clearInterval(pollTimer); return; }
+    const left = Math.max(0, duration - Math.floor((Date.now() - startedAt) / 1000));
+    $("mTimer").textContent = bn(left);
+    if (left <= 0 && !pollTimer) {
+      $("mMsg").textContent = "ভিডিও শেষ হয়েছে। সার্ভার যাচাই করছে…";
+      pollTimer = setInterval(async () => {
+        if (finished) { clearInterval(pollTimer); return; }
+        try {
+          const st = await api("/api/rewarded/status?sid=" + encodeURIComponent(start.sessionId));
+          if (st.status === "credited") {
+            finished = true;
+            clearInterval(pollTimer); clearInterval(tick);
+            const earned = st.points || points;
+            closeModal();
+            showInfoDialog("পয়েন্ট যোগ হয়েছে!", "পয়েন্ট যোগ হয়েছে! +" + bn(fmt(earned)) + " পয়েন্ট (৳" + bn((earned / 100).toFixed(2)) + ")\nনতুন ব্যালেন্স: " + bn(fmt(st.userPoints)) + " পয়েন্ট (৳" + bn((st.userPoints / 100).toFixed(2)) + ")");
+            loadHeartbeat(true);
+            loadCodes(false);
+          } else if (st.status === "expired" || st.status === "rejected") {
+            finished = true;
+            clearInterval(pollTimer);
+            if ($("mMsg")) $("mMsg").textContent = "পয়েন্ট যোগ হয়নি। আবার চেষ্টা করুন।";
+          }
+        } catch (_) {}
+      }, 2000);
+    }
+  }, 500);
+}
+
+async function startVideo(lockerSessionId) {
+  if (state.busy.video) return;
+  state.busy.video = true;
+  const btn = $("btnVideo");
+  if (btn) btn.disabled = true;
+  try {
+    const body = lockerSessionId ? { lockerSessionId } : {};
+    const start = await api("/api/rewarded/start", { method: "POST", body });
+    state.busy.video = false;
+    if (btn) btn.disabled = false;
+    if (lockerSessionId) {
+      state.locker.videoSession = start;
+      openRewarded(start);
+    } else {
+      openRewarded(start);
+    }
+  } catch (e) {
+    state.busy.video = false;
+    if (btn) btn.disabled = false;
+    const msg = e.code === "REWARD_LIMIT" ? "আজকের ভিডিও অ্যাডের সীমা শেষ হয়েছে। কাল আবার দেখুন।" : (e.message || "ভিডিও শুরু করা যায়নি।");
+    if (lockerSessionId && state.locker) {
+      $("mMsg").textContent = msg;
+    } else {
+      $("videoMsg").textContent = msg;
+      $("videoMsg").className = "msg err";
+      hidden($("videoMsg"), false);
+    }
+  }
+}
+
+$("btnVideo").addEventListener("click", () => {
+  hidden($("videoMsg"), true);
+  startVideo(null);
+});
+
+/* ------------------------------ link locker ------------------------------ */
+
+function updateLockerSafe() {
+  const text = $("lockerLink").value.trim();
+  const el = $("lockerSafe");
+  const ok = /^https:\/\/\S+$/i.test(text);
+  if (!text) hidden(el, true);
+  else {
+    el.textContent = ok ? "নিরাপদ https ✓" : "লিংকটি https দিয়ে শুরু করুন (http নয়)।";
+    el.className = ok ? "safe" : "bad";
+    hidden(el, false);
+  }
+  $("btnLocker").disabled = !ok || state.busy.locker || !state.info;
+}
+$("lockerLink").addEventListener("input", updateLockerSafe);
+
+$("btnLocker").addEventListener("click", async () => {
+  const link = $("lockerLink").value.trim();
+  if (!/^https:\/\//i.test(link)) return;
+  if (state.busy.locker) return;
+  state.busy.locker = true;
+  hidden($("lockerMsg"), true);
+  updateLockerSafe();
+  try {
+    const start = await api("/api/locker/start", { method: "POST", body: { link } });
+    state.busy.locker = false;
+    updateLockerSafe();
+    openLocker(start);
+  } catch (e) {
+    state.busy.locker = false;
+    updateLockerSafe();
+    $("lockerMsg").textContent = e.message || "লিংক সেশন তৈরি করা যায়নি।";
+    $("lockerMsg").className = "msg err";
+    hidden($("lockerMsg"), false);
+  }
+});
+
+function openLocker(start) {
+  closeModal();
+  state.locker = { sessionId: start.sessionId, token: start.token, link: start.link, pageUrl: start.pageUrl, expiresAt: Date.now() + (start.expiresInSec || 1800) * 1000 };
+  const root = $("modalRoot");
+  root.innerHTML = '<div class="overlay"><div class="modal">' +
+    '<div class="head"><h3>লিংক আনলক</h3><button class="btn outline sm" id="mClose">বন্ধ করুন</button></div>' +
+    '<span class="safe" style="word-break:break-all">নিরাপদ https ✓ · ' + escapeHtml(start.link) + '</span>' +
+    '<div class="row" style="margin-top:10px"><div class="timer" id="mTimer" style="font-size:22px">অবশিষ্ট সময়: —</div>' +
+    '<button class="btn sm grow" id="mVideo">ভিডিও দেখে আনলক করুন</button></div>' +
+    '<p class="msg" id="mMsg">অফার শেষ করলে অথবা ১৫ সেকেন্ডের ভিডিও দেখলে সার্ভার নিজে যাচাই করে লিংক আনলক করবে।</p>' +
+    '<iframe id="mFrame" referrerpolicy="no-referrer"></iframe></div></div>';
+  $("mFrame").src = start.pageUrl;
+  $("mClose").addEventListener("click", () => { if (state.locker) finishLockerClose(); });
+  $("mVideo").addEventListener("click", () => {
+    if (!state.locker) return;
+    state.busy.video = true;
+    api("/api/rewarded/start", { method: "POST", body: { lockerSessionId: state.locker.sessionId } })
+      .then((s) => { state.busy.video = false; if (state.locker) { $("mFrame").src = s.pageUrl; openRewardedInLocker(s); } })
+      .catch((e) => { state.busy.video = false; if ($("mMsg")) $("mMsg").textContent = e.message || "ভিডিও শুরু করা যায়নি।"; });
+  });
+  const tick = setInterval(() => {
+    if (!state.locker || !$("mTimer")) { clearInterval(tick); return; }
+    const left = Math.max(0, Math.floor((state.locker.expiresAt - Date.now()) / 1000));
+    const mm = String(Math.floor(left / 60)).padStart(2, "0");
+    const ss = String(left % 60).padStart(2, "0");
+    $("mTimer").textContent = "অবশিষ্ট সময়: " + bn(mm + ":" + ss);
+    if (left <= 0) { clearInterval(tick); $("mMsg").textContent = "সেশনের সময় শেষ হয়েছে। আবার চেষ্টা করুন।"; }
+  }, 1000);
+  if (state.lockerPoll) clearInterval(state.lockerPoll);
+  state.lockerPoll = setInterval(async () => {
+    if (!state.locker) { clearInterval(state.lockerPoll); return; }
+    if (document.visibilityState !== "visible") return;
+    try {
+      const st = await api("/api/locker/status?sid=" + encodeURIComponent(state.locker.sessionId) + "&token=" + encodeURIComponent(state.locker.token));
+      if (st.status === "unlocked") {
+        const link = st.link || state.locker.link;
+        const code = st.redeemCode || "";
+        finishLockerClose();
+        showLockerUnlocked(link, code);
+      } else if (st.status === "expired" && $("mMsg")) {
+        $("mMsg").textContent = "সেশনের সময় শেষ হয়েছে। আবার চেষ্টা করুন।";
+      }
+    } catch (_) {}
+  }, 3000);
+}
+
+// Rewarded ad inside the locker modal: the iframe loads the rewarded page.
+function openRewardedInLocker(start) {
+  const duration = Math.max(5, Number(start.durationSec) || 15);
+  const startedAt = Date.now();
+  if ($("mMsg")) $("mMsg").textContent = bn(duration) + " সেকেন্ডের ভিডিও চলছে — শেষ পর্যন্ত অপেক্ষা করুন।";
+  let pollTimer = null;
+  const tick = setInterval(() => {
+    if (!state.locker || !$("mMsg")) { clearInterval(tick); if (pollTimer) clearInterval(pollTimer); return; }
+    const left = Math.max(0, duration - Math.floor((Date.now() - startedAt) / 1000));
+    if (left <= 0 && !pollTimer) {
+      pollTimer = setInterval(async () => {
+        try {
+          const st = await api("/api/rewarded/status?sid=" + encodeURIComponent(start.sessionId));
+          if (st.status === "credited") {
+            clearInterval(pollTimer); clearInterval(tick);
+            if ($("mMsg") && state.locker) $("mMsg").textContent = "ভিডিও শেষ! সার্ভার লিংক আনলক করছে…";
+            loadHeartbeat(true);
+          } else if (st.status === "expired" || st.status === "rejected") {
+            clearInterval(pollTimer); clearInterval(tick);
+            if ($("mMsg")) $("mMsg").textContent = "ভিডিও যাচাই করা যায়নি। আবার চেষ্টা করুন।";
+          }
+        } catch (_) {}
+      }, 2000);
+    }
+  }, 500);
+}
+
+function finishLockerClose() {
+  if (state.lockerPoll) clearInterval(state.lockerPoll);
+  state.lockerPoll = null;
+  state.locker = null;
+  closeModal();
+}
+
+function showLockerUnlocked(link, code) {
+  const msg = "লিংক আনলক হয়েছে!\n" + link + (code ? ("\nরিডিম কোড: " + code) : "\nরিডিম কোড তৈরি হয়েছে (Smoll Earning ট্যাবে দেখুন)।");
+  showDialogHtml("লিংক আনলক হয়েছে!", msg,
+    '<button class="btn" id="dlgOpen">লিংক খুলুন</button><button class="btn outline" id="dlgOk">ঠিক আছে</button>', (root) => {
+      root.querySelector("#dlgOpen").addEventListener("click", () => { closeModal(); window.open(link, "_blank", "noopener"); });
+      root.querySelector("#dlgOk").addEventListener("click", () => { closeModal(); showTab("smoll"); loadCodes(true); });
+    });
+  loadHeartbeat(true);
+  loadCodes(false);
+}
+
+/* --------------------------- modal + dialogs ----------------------------- */
+
+function closeModal() {
+  if (state.video && state.video.finish) state.video.finish();
+  state.video = null;
+  $("modalRoot").innerHTML = "";
+}
+
+function showInfoDialog(title, message) {
+  showDialogHtml(title, message, '<button class="btn" id="dlgOk">ঠিক আছে</button>', (root) => {
+    root.querySelector("#dlgOk").addEventListener("click", closeModal);
+  });
+}
+
+function showDialogHtml(title, message, buttonsHtml, wire) {
+  const root = $("modalRoot");
+  root.innerHTML = '<div class="overlay"><div class="modal" style="max-width:440px">' +
+    '<h3>' + escapeHtml(title) + '</h3>' +
+    '<p class="sub" style="margin-top:8px;white-space:pre-line;word-break:break-word">' + escapeHtml(message) + '</p>' +
+    '<div class="row wrap" style="margin-top:14px">' + buttonsHtml + '</div></div></div>';
+  wire(root);
+}
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* --------------------------- redeem codes -------------------------------- */
+
+function handleNewCodes(codes) {
+  loadCodes(false);
+  for (const c of codes.slice(0, 2)) {
+    showDialogHtml("রিডিম কোড তৈরি হয়েছে!", c.code + "\n+" + bn(fmt(c.points)) + " পয়েন্ট (৳" + bn(fmt(c.taka)) + ")\nএই কোড শুধু আপনার ফোনে ও একবারই ব্যবহার করা যাবে।",
+      '<button class="btn" id="dlgCopy">কোড কপি করুন</button><button class="btn outline" id="dlgOk">ঠিক আছে</button>', (root) => {
+        root.querySelector("#dlgCopy").addEventListener("click", () => { copyText(c.code); closeModal(); });
+        root.querySelector("#dlgOk").addEventListener("click", closeModal);
+      });
+    break;
+  }
+}
+
+async function loadCodes(showError) {
+  if (!state.info) return;
+  try {
+    const data = await api("/api/redeem/my");
+    state.codes = data.codes || [];
+    renderCodes();
+  } catch (e) {
+    if (showError) {
+      $("codesEmpty").textContent = e.message || "রিডিম কোড আনতে সমস্যা হয়েছে।";
+      hidden($("codesEmpty"), false);
+    }
+  }
+}
+
+function renderCodes() {
+  const box = $("codes");
+  box.innerHTML = "";
+  if (!state.codes.length) {
+    $("codesEmpty").textContent = "এখনো কোনো রিডিম কোড নেই। অফার শেষ করলে বা লিংক আনলক করলে কোড এখানে আসবে।";
+    hidden($("codesEmpty"), false);
+    return;
+  }
+  hidden($("codesEmpty"), true);
+  for (const c of state.codes.slice(0, 40)) {
+    const card = document.createElement("div");
+    card.className = "code-card";
+    const statusLabel = c.status === "redeemed" ? "ব্যবহৃত" : c.status === "expired" ? "মেয়াদ শেষ" : "সক্রিয়";
+    const sourceLabel = c.source === "link" ? "লিংক" : "অফার";
+    let meta = sourceLabel + " · " + bn(fmt(c.points)) + " পয়েন্ট (৳" + bn(fmt(c.taka)) + ") · " + statusLabel;
+    if (c.status === "active" && c.expiresAt) meta += "\nমেয়াদ: " + bn(String(c.expiresAt).slice(0, 10).replace(/-/g, "/"));
+    card.innerHTML = '<div class="code">' + escapeHtml(c.code) + '</div><div class="meta" style="white-space:pre-line">' + escapeHtml(meta) + '</div>' +
+      (c.status === "active" ? '<div class="row" style="margin-top:10px"><button class="btn sm outline bCopy">কপি</button><button class="btn sm bShare">শেয়ার</button></div>' : "");
+    if (c.status === "active") {
+      card.querySelector(".bCopy").addEventListener("click", () => copyText(c.code));
+      card.querySelector(".bShare").addEventListener("click", () => shareCode(c));
+    }
+    box.appendChild(card);
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("কপি হয়েছে।");
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("কপি হয়েছে।"); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+}
+
+async function shareCode(c) {
+  const url = c.shareUrl || ("https://cscodex1.freebuff.app/r/" + encodeURIComponent(c.code));
+  const text = c.code + "\nরিডিম কোড তৈরি হয়েছে!\n" + url;
+  if (navigator.share) {
+    try { await navigator.share({ title: "cscodex1", text, url }); return; } catch (_) {}
+  }
+  copyText(text);
+}
+
+function toast(text) {
+  const el = document.createElement("div");
+  el.textContent = text;
+  el.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#14295c;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:60";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+}
+
+$("btnRedeem").addEventListener("click", async () => {
+  if (state.busy.redeem) return;
+  const code = $("redeemInput").value.trim();
+  if (!code) {
+    $("redeemMsg").textContent = "আগে রিডিম কোড লিখুন।";
+    $("redeemMsg").className = "msg err";
+    hidden($("redeemMsg"), false);
+    return;
+  }
+  state.busy.redeem = true;
+  $("btnRedeem").disabled = true;
+  hidden($("redeemMsg"), true);
+  try {
+    const res = await api("/api/redeem/claim", { method: "POST", body: { code } });
+    $("redeemInput").value = "";
+    $("redeemMsg").textContent = res.message || ("কোড ব্যবহার হয়েছে! +" + bn(fmt(res.points)) + " পয়েন্ট যোগ হয়েছে।");
+    $("redeemMsg").className = "msg";
+    hidden($("redeemMsg"), false);
+    if (state.info) state.info.points = res.userPoints;
+    renderAccount();
+    loadHeartbeat(true);
+    loadCodes(false);
+  } catch (e) {
+    $("redeemMsg").textContent = e.message || "কোড ব্যবহার করা যায়নি।";
+    $("redeemMsg").className = "msg err";
+    hidden($("redeemMsg"), false);
+  } finally {
+    state.busy.redeem = false;
+    $("btnRedeem").disabled = false;
+  }
+});
+
+/* ------------------------------- tabs ------------------------------------ */
+
+function showTab(tab) {
+  for (const name of ["earn", "smoll", "profile"]) {
+    const cap = name.charAt(0).toUpperCase() + name.slice(1);
+    hidden($("tab" + cap), name !== tab);
+  }
+  document.querySelectorAll(".nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  if (tab === "smoll") loadCodes(true);
+  if (tab === "earn" && state.info) loadOffers(true);
+}
+document.querySelectorAll(".nav button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+/* ---------------------------- deep link /r/CODE -------------------------- */
+
+function applyDeepLink() {
+  let code = "";
+  const params = new URLSearchParams(location.search);
+  if (params.get("redeem")) code = params.get("redeem");
+  const m = /^\/r\/([A-Za-z0-9-]+)\/?$/.exec(location.pathname);
+  if (!code && m) code = m[1];
+  if (!code) return;
+  $("redeemInput").value = code.toUpperCase();
+  if (state.info) showTab("smoll");
+}
+applyDeepLink();
+
+$("apkLink").href = APK_URL;
+updateLockerSafe();
+</script>
+</body>
+</html>

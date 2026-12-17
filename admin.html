@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cscodex1 — Admin</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#f6f8fc;--white:#fff;--navy:#14295c;--navy-dark:#0e1e45;--navy-soft:#eaf0fb;--navy-soft-2:#f3f6fc;--ink:#16233f;--ink-2:#4b5a75;--ink-3:#8792a6;--line:#e6ebf3;--line-soft:#f0f3f9;--success:#1f6b52}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55}
+button,input,textarea,select{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.topbar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-size:20px;font-weight:800;color:var(--navy)}
+.brand small{font-size:11px;font-weight:700;color:var(--ink-3);margin-left:6px}
+.spacer{flex:1}
+.card{background:#fff;border:1px solid var(--line-soft);border-radius:16px;box-shadow:0 1px 2px rgba(22,35,63,.05);padding:16px;margin-top:12px}
+h1{font-size:22px;margin:14px 0 4px}
+h2{font-size:16px;margin:0 0 8px}
+h3{font-size:14px;margin:0}
+.sub{color:var(--ink-2);font-size:13px;margin:0;line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;background:var(--navy);color:#fff;min-height:38px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.outline{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.soft{background:var(--navy-soft);color:var(--navy)}
+.btn.sm{padding:6px 10px;min-height:32px;font-size:12px}
+.input{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;background:#fff;color:var(--ink);outline:none}
+.input:focus{border-color:var(--navy)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:120px}
+.tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.hidden{display:none!important}
+.msg{font-size:13px;color:var(--navy);margin-top:8px;line-height:1.5}
+.msg.err{color:#8a4a08}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{color:var(--ink-3);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.code{font-weight:800;color:var(--navy);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;background:var(--navy-soft);color:var(--navy)}
+.pill.used{background:#eef2f8;color:var(--ink-3)}
+.pill.expired{background:#fdf3e6;color:#8a4a08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:4px}
+.login{max-width:420px;margin:70px auto 0;padding:0 16px}
+.login .logo{font-size:40px;font-weight:800;color:var(--navy);text-align:center;margin:0}
+.login .t{text-align:center;color:var(--ink-2);margin:2px 0 20px}
+.table-wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <div class="login">
+    <p class="logo">cscodex1</p>
+    <p class="t">Admin — owner only</p>
+    <div class="card">
+      <h2>Owner sign in</h2>
+      <p class="sub">Sign in with the owner Google account. The server checks the owner uid and the admin claim. Nothing is decided in this page.</p>
+      <button id="btnGoogle" class="btn" style="width:100%;margin-top:12px">Sign in with Google</button>
+      <p id="loginMsg" class="msg err hidden"></p>
+    </div>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <header class="top">
+    <div class="topbar">
+      <div class="brand">cscodex1 <small>ADMIN</small></div>
+      <div class="spacer"></div>
+      <span id="who" class="sub"></span>
+      <button id="btnLogout" class="btn outline sm">Sign out</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <h1>Redeem codes &amp; ad settings</h1>
+    <p class="sub">Redeem codes are created by the server after a completed offer or unlocked link. Admin can view codes and set exact points and expiry. Admin cannot create codes manually.</p>
+
+    <div class="tabs">
+      <button data-tab="codes" class="on">Redeem codes</button>
+      <button data-tab="settings">Ad settings</button>
+    </div>
+
+    <section id="tabCodes">
+      <div class="card">
+        <h2>Default points &amp; expiry for new codes</h2>
+        <div class="grid" style="margin-top:8px">
+          <div><label>Default points (e.g. 50, 100, 500)</label><input id="defPoints" class="input" type="number" min="1" max="100000"></div>
+          <div><label>Expiry days</label><input id="defDays" class="input" type="number" min="1" max="365"></div>
+          <div style="display:flex;align-items:flex-end"><button id="btnSaveDefaults" class="btn" style="width:100%">Save defaults</button></div>
+        </div>
+        <p id="defaultsMsg" class="msg hidden"></p>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <h2 class="grow" style="margin:0">All redeem codes</h2>
+          <input id="q" class="input" style="max-width:220px" placeholder="Search code / email / device">
+          <select id="statusFilter" class="input" style="max-width:150px">
+            <option value="">All status</option>
+            <option value="active">Active</option>
+            <option value="redeemed">Redeemed</option>
+            <option value="expired">Expired</option>
+          </select>
+          <button id="btnReload" class="btn outline">Reload</button>
+        </div>
+        <p id="codesMsg" class="msg hidden"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>User</th><th>Device</th><th>Source</th><th>Points</th><th>Status</th><th>Expires</th><th>Edit</th></tr></thead>
+            <tbody id="codesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabSettings" class="hidden">
+      <div class="card">
+        <h2>Rewarded video &amp; link locker</h2>
+        <div class="grid" style="margin-top:8px">
+          <div><label>Rewarded points per video</label><input id="setRewardPoints" class="input" type="number" min="1" max="1000"></div>
+          <div><label>Video seconds</label><input id="setRewardSeconds" class="input" type="number" min="5" max="120"></div>
+          <div><label>Daily video limit per user</label><input id="setRewardLimit" class="input" type="number" min="1" max="100"></div>
+          <div><label>CPAGrip locker id</label><input id="setLockerId" class="input"></div>
+          <div><label>CPAGrip Aff ID</label><input id="setAffId" class="input"></div>
+        </div>
+        <div style="margin-top:10px">
+          <label>Rewarded ad HTML tag (leave empty for the default Monetag tag, zone 324709)</label>
+          <textarea id="setAdHtml" class="input" rows="4" placeholder="<script ...></script>"></textarea>
+        </div>
+        <button id="btnSaveSettings" class="btn" style="margin-top:10px">Save ad settings</button>
+        <p id="settingsMsg" class="msg hidden"></p>
+        <p class="sub" style="margin-top:10px">Environment variables in Railway win over values saved here. Rewarded points are credited only by the server callback, never by the app timer.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+const API = "https://cloud-console-server-production.up.railway.app";
+const firebaseConfig = {
+  apiKey: "AIzaSyB-kpf-8bwiGjHDY8bPs_Dl6MRKqJqxCBA",
+  authDomain: "k24-consol.firebaseapp.com",
+  databaseURL: "https://k24-consol-default-rtdb.firebaseio.com",
+  projectId: "k24-consol",
+  storageBucket: "k24-consol.firebasestorage.app",
+  messagingSenderId: "417249442161",
+  appId: "1:417249442161:web:a0108461ed12aeced91ed0"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+setPersistence(auth, browserLocalPersistence).catch(() => {});
+
+const $ = (id) => document.getElementById(id);
+const hidden = (el, hide) => el.classList.toggle("hidden", hide);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+
+async function api(path, opts = {}) {
+  const token = auth.currentUser ? await auth.currentUser.getIdToken() : "";
+  const res = await fetch(API + path, {
+    method: opts.method || "GET",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || data.message || ("HTTP " + res.status));
+    err.code = data.code || "";
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+$("btnGoogle").addEventListener("click", async () => {
+  hidden($("loginMsg"), true);
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+  } catch (e) {
+    $("loginMsg").textContent = "Sign in failed. (" + (e.code || "error") + ")";
+    hidden($("loginMsg"), false);
+  }
+});
+$("btnLogout").addEventListener("click", () => signOut(auth).catch(() => {}));
+
+let codes = [];
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    hidden($("appView"), true);
+    hidden($("loginView"), false);
+    return;
+  }
+  try {
+    const me = await api("/admin/ads/me");
+    $("who").textContent = me.email || me.uid || "";
+    hidden($("loginView"), true);
+    hidden($("appView"), false);
+    await loadSettings();
+    await loadCodes();
+  } catch (e) {
+    await signOut(auth).catch(() => {});
+    $("loginMsg").textContent = e.message || "Not allowed: owner admin access is required.";
+    hidden($("loginMsg"), false);
+  }
+});
+
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  hidden($("tabCodes"), b.dataset.tab !== "codes");
+  hidden($("tabSettings"), b.dataset.tab !== "settings");
+}));
+
+async function loadSettings() {
+  try {
+    const data = await api("/admin/ads/settings");
+    const s = data.settings || {};
+    $("defPoints").value = s.redeemPoints ?? 50;
+    $("defDays").value = s.redeemExpiryDays ?? 7;
+    $("setRewardPoints").value = s.rewardedPoints ?? 10;
+    $("setRewardSeconds").value = s.rewardedSeconds ?? 15;
+    $("setRewardLimit").value = s.rewardedDailyLimit ?? 20;
+    $("setLockerId").value = s.lockerScriptId ?? "1924404";
+    $("setAffId").value = s.lockerAffId ?? "2569540";
+    $("setAdHtml").value = s.rewardAdHtml || "";
+  } catch (e) {
+    $("settingsMsg").textContent = e.message || "Could not load settings.";
+    $("settingsMsg").className = "msg err";
+    hidden($("settingsMsg"), false);
+  }
+}
+
+$("btnSaveDefaults").addEventListener("click", async () => {
+  hidden($("defaultsMsg"), true);
+  try {
+    const res = await api("/admin/ads/redeem-codes/settings", {
+      method: "POST",
+      body: { points: Number($("defPoints").value), expiryDays: Number($("defDays").value) }
+    });
+    $("defaultsMsg").textContent = "Saved. New codes: " + res.redeemPoints + " points, " + res.redeemExpiryDays + " days.";
+    $("defaultsMsg").className = "msg";
+    hidden($("defaultsMsg"), false);
+  } catch (e) {
+    $("defaultsMsg").textContent = e.message || "Save failed.";
+    $("defaultsMsg").className = "msg err";
+    hidden($("defaultsMsg"), false);
+  }
+});
+
+$("btnSaveSettings").addEventListener("click", async () => {
+  hidden($("settingsMsg"), true);
+  try {
+    await api("/admin/ads/settings", {
+      method: "POST",
+      body: {
+        rewardedPoints: Number($("setRewardPoints").value),
+        rewardedSeconds: Number($("setRewardSeconds").value),
+        rewardedDailyLimit: Number($("setRewardLimit").value),
+        lockerScriptId: $("setLockerId").value.trim(),
+        lockerAffId: $("setAffId").value.trim(),
+        rewardAdHtml: $("setAdHtml").value
+      }
+    });
+    $("settingsMsg").textContent = "Ad settings saved.";
+    $("settingsMsg").className = "msg";
+    hidden($("settingsMsg"), false);
+    await loadSettings();
+  } catch (e) {
+    $("settingsMsg").textContent = e.message || "Save failed.";
+    $("settingsMsg").className = "msg err";
+    hidden($("settingsMsg"), false);
+  }
+});
+
+async function loadCodes() {
+  hidden($("codesMsg"), true);
+  try {
+    const q = encodeURIComponent($("q").value.trim());
+    const status = encodeURIComponent($("statusFilter").value);
+    const data = await api("/admin/ads/redeem-codes?limit=300&q=" + q + "&status=" + status);
+    codes = data.codes || [];
+    if (data.defaults) {
+      if (document.activeElement !== $("defPoints")) $("defPoints").value = data.defaults.redeemPoints;
+      if (document.activeElement !== $("defDays")) $("defDays").value = data.defaults.redeemExpiryDays;
+    }
+    renderCodes();
+  } catch (e) {
+    $("codesMsg").textContent = e.message || "Could not load codes.";
+    $("codesMsg").className = "msg err";
+    hidden($("codesMsg"), false);
+  }
+}
+
+function renderCodes() {
+  const body = $("codesBody");
+  body.innerHTML = "";
+  if (!codes.length) {
+    body.innerHTML = '<tr><td colspan="8" class="sub">No redeem codes yet.</td></tr>';
+    return;
+  }
+  for (const c of codes) {
+    const tr = document.createElement("tr");
+    const pillClass = c.status === "redeemed" ? "used" : c.status === "expired" ? "expired" : "";
+    const expires = c.expiresAt ? String(c.expiresAt).slice(0, 16).replace("T", " ") : "—";
+    tr.innerHTML =
+      '<td class="code">' + esc(c.code) + '</td>' +
+      '<td>' + esc(c.email || c.uid) + '</td>' +
+      '<td>' + esc(c.deviceCode || "—") + '</td>' +
+      '<td>' + esc(c.source || "—") + '</td>' +
+      '<td>' + fmt(c.points) + ' pts<br><span class="sub">৳' + fmt(c.taka) + '</span></td>' +
+      '<td><span class="pill ' + pillClass + '">' + esc(c.status) + '</span></td>' +
+      '<td>' + esc(expires) + '</td>' +
+      '<td>' + (c.status === "active"
+        ? '<div class="row"><input class="input pts" type="number" min="1" max="100000" value="' + Number(c.points) + '" style="width:92px" title="Points"><input class="input hrs" type="number" min="1" max="8760" placeholder="+hours" style="width:88px" title="Extend expiry by hours"><button class="btn sm bSave">Save</button></div>'
+        : '<span class="sub">—</span>') + '</td>';
+    if (c.status === "active") {
+      tr.querySelector(".bSave").addEventListener("click", async () => {
+        const pts = Number(tr.querySelector(".pts").value);
+        const hrs = Number(tr.querySelector(".hrs").value);
+        const body = { points: pts };
+        if (hrs > 0) body.extendHours = hrs;
+        try {
+          await api("/admin/ads/redeem-codes/" + encodeURIComponent(c.code), { method: "POST", body });
+          await loadCodes();
+        } catch (e) {
+          $("codesMsg").textContent = e.message || "Update failed.";
+          $("codesMsg").className = "msg err";
+          hidden($("codesMsg"), false);
+        }
+      });
+    }
+    body.appendChild(tr);
+  }
+}
+
+$("btnReload").addEventListener("click", loadCodes);
+$("statusFilter").addEventListener("change", loadCodes);
+let qTimer = null;
+$("q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(loadCodes, 350); });
+</script>
+</body>
+</html>
